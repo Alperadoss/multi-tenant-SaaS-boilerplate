@@ -1,0 +1,45 @@
+config:
+  target: "http://YOUR_DEPLOYED_URL" # Change this to your deployed URL
+  phases:
+    - duration: 60
+      arrivalRate: 1
+      rampTo: 5
+      name: "Ramp up to 5 users"
+    - duration: 300
+      arrivalRate: 5
+      name: "Sustained load with 5 users"
+  defaults:
+    headers:
+      Accept: "application/json"
+
+scenarios:
+  - name: "Browse and interact"
+    flow:
+      # Visit home page
+      - get:
+          url: "/"
+          expect:
+            - statusCode: 200
+
+      # Simulate page navigation (add your actual routes)
+      - think: 3
+      - get:
+          url: "/dashboard"
+          expect:
+            - statusCode: 200
+
+      # Add more routes based on your application
+      - think: 2
+      - get:
+          url: "/profile"
+          expect:
+            - statusCode: 200
+
+      # Simulate API calls (add your actual API endpoints)
+      - think: 1
+      - get:
+          url: "/api/your-endpoint"
+          expect:
+            - statusCode: 200
+
+      # Add more realistic scenarios based on your app's functionality
